@@ -25,6 +25,10 @@ def exercise(browser, base, width, cooldown=False):
 
     page.route("**/*", intercept)
     page.goto(base)
+    page.get_by_role("link", name="Privacy", exact=True).click()
+    expect(page).to_have_url(base + "/#privacy")
+    expect(page.get_by_role("heading", name="Privacy", exact=True)).to_be_visible()
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
     page.fill("#message", "the blue sky Luna")
     page.click("#connect")
 
@@ -47,6 +51,10 @@ def exercise(browser, base, width, cooldown=False):
     expect(page.locator("#preview")).to_be_hidden()
     page.click("#find")
     expect(page.locator("#summary")).to_contain_text("No matching")
+    page.get_by_role("button", name="Disconnect", exact=True).click()
+    expect(page.get_by_role("link", name="Connect to Spotify")).to_be_visible()
+    expect(page.locator("#preview")).to_be_hidden()
+    assert not page.request.get(base + "/auth-status").json()["authenticated"]
     assert not errors, errors
     page.close()
 

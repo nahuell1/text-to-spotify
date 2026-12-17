@@ -5,7 +5,7 @@ from unittest.mock import patch, Mock
 from urllib.parse import parse_qs, urlsplit
 
 from fastapi.testclient import TestClient
-from app.main import app, sessions
+from app.main import COOKIE, app, sessions
 
 ENV = {"SPOTIPY_CLIENT_ID": "fixture", "SPOTIPY_CLIENT_SECRET": "dummy",
        "SPOTIPY_REDIRECT_URI": "http://127.0.0.1:8000/callback"}
@@ -70,6 +70,34 @@ class Flow(unittest.TestCase):
         self.assertEqual(other.get("/callback?state=wrong&code=x").status_code, 400)
         self.client.post("/logout")
         self.assertFalse(self.client.get("/auth-status").json()["authenticated"])
+
+    def test_privacy_notice_is_available_before_login(self):
+        self.calls.reset_mock()
+        with patch("app.main.PARAPHRASE_PROVIDER", "openai"):
+            signed_out = TestClient(app).get("/")
+        self.assertEqual(signed_out.status_code, 200)
+        self.assertEqual(signed_out.headers["cache-control"], "no-store")
+        self.assertIn('href="#privacy"', signed_out.text)
+        self.assertIn('id="privacy"', signed_out.text)
+        self.assertIn("https://www.spotify.com/account/apps/", signed_out.text)
+        self.assertIn("openai", signed_out.text)
+        self.calls.assert_not_called()
+
+    def test_disconnect_invalidates_old_cookie_and_preview(self):
+        payload = self.selection()
+        old = self.client.cookies.get(COOKIE)
+        self.assertIn(old, sessions)
+        self.calls.reset_mock()
+        response = self.client.post("/logout", follow_redirects=False)
+        self.assertEqual(response.status_code, 303)
+        self.assertIn("Max-Age=0", response.headers["set-cookie"])
+        self.assertIsNone(self.client.cookies.get(COOKIE))
+        self.assertNotIn(old, sessions)
+        with TestClient(app, cookies={COOKIE: old}) as replay:
+            self.assertFalse(replay.get("/auth-status").json()["authenticated"])
+            self.assertEqual(replay.post("/generate-playlist", data={"text": "Luna"}).status_code, 401)
+            self.assertEqual(replay.post("/create-playlist", json=payload).status_code, 401)
+        self.calls.assert_not_called()
 
     def test_gaps_dedup_and_boundaries(self):
         candidate = self.generate().json()["playlist_candidates"][0]
