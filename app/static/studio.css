@@ -1,0 +1,33 @@
+:root { color-scheme: light; --ink:#12271e; --green:#08643b; --line:#cad9cf; }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; color:var(--ink); background:#f5f7f1; font:17px/1.5 system-ui,sans-serif }
+header, main { width:min(680px,92%); margin:auto }
+header, .row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+header { min-height:76px; border-bottom:1px solid var(--line) }
+header span { display:inline-grid; place-items:center; border-radius:50%; background:#b5f9be; width:36px; height:36px }
+main { padding:clamp(24px,6vw,60px) 0 100px }
+h1 { font:normal clamp(38px,8vw,72px)/1.05 Georgia,serif; letter-spacing:-.055em; margin:0 }
+h2 { font-size:30px; letter-spacing:-.04em; margin:0 0 16px }
+p { margin:12px 0 24px; overflow-wrap:anywhere }
+form#search, section { background:white; border:1px solid var(--line); border-radius:18px; padding:clamp(16px,4vw,30px) }
+label { font-size:16px; font-weight:650 }
+small, output, .examples, #summary { color:#4a6156; font-size:14px }
+small { display:block; margin-top:12px }
+textarea, select, input[type=text] { display:block; width:100%; min-width:0; max-width:100%; padding:12px; font:inherit; font-size:16px; border:1px solid #85998d; border-radius:9px; color:inherit; background:white; margin-top:8px; text-overflow:ellipsis }
+textarea { font:24px/1.4 Georgia,serif; resize:vertical }
+button, a { font:inherit; color:var(--green); font-weight:650; min-height:44px; cursor:pointer }
+.link { border:0; padding:0; background:none; text-decoration:underline; text-underline-offset:3px }
+.examples { justify-content:start; column-gap:14px; row-gap:0 }
+.primary { display:block; width:100%; text-align:center; font-weight:700; border:0; border-radius:30px; padding:14px; color:white; background:var(--green); text-decoration:none; margin-top:16px }
+.primary:hover { background:#044327 }
+:disabled { opacity:.6; cursor:not-allowed }
+:focus-visible { outline:3px solid #3455d1; outline-offset:3px }
+#status:not(:empty), #result:not(:empty) { padding:16px 0; font-weight:600 }
+section { margin-top:20px; scroll-margin-top:20px }
+#coverage { font:26px/1.7 Georgia,serif; margin-top:18px; overflow-wrap:anywhere }
+mark { background:#c5f9cd; color:var(--ink) }
+.missed { text-decoration:underline dotted #a3531c; text-underline-offset:5px }
+.track, #save { border-top:1px solid var(--line); padding:16px 0; overflow-wrap:anywhere }
+.track small { margin-top:6px }
+#result:empty { margin:0 }

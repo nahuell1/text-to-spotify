@@ -1,0 +1,3 @@
+-r requirements.in
+httpx2
+playwright

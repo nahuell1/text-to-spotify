@@ -1,0 +1,7 @@
+fastapi
+Jinja2
+openai
+python-dotenv
+python-multipart
+requests
+uvicorn
