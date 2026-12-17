@@ -31,7 +31,7 @@
     {% else %}
     <p>Spotify isn’t configured. Set the app credentials and callback URL first.</p>
     {% endif %}
-    <small>Up to 24 words. Searches send phrases to Spotify. Nothing is saved to your library until you confirm.</small>
+    <small>Up to 24 words. Searches send phrases to Spotify. Nothing is saved to your library until you confirm. <a href="#privacy">Privacy</a></small>
   </form>
   <div role="status" id="status"></div>
   <section id="preview" hidden>
@@ -48,6 +48,14 @@
     </form>
     <p role="status" id="result"></p>
     <button type="button" id="resume" class="primary" hidden>Add tracks to existing playlist</button>
+  </section>
+  <section id="privacy" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">Privacy</h2>
+    <p>Text to Spotify uses your Spotify permission to search for tracks and create private playlists when you confirm. It sends words and phrases from your message to Spotify as search queries, and sends the playlist name and selected tracks when you create it.</p>
+    {% if provider %}<p>If you select alternative wording, your message may also be sent to the configured provider ({{ provider }}) for paraphrasing. The app does not pass Spotify search results to the provider.</p>{% endif %}
+    <p>The app keeps Spotify tokens and playlist preview data in server memory for your session, not in a database. The session expires two hours after sign-in. A cookie identifies the session. If you connect while writing a message, the app briefly holds the draft in your browser tab so you can resume after sign-in.</p>
+    <p>The site runs on Render, which may process technical data such as your IP address to serve requests.</p>
+    <p>Choose <strong>Disconnect</strong> at the top to clear your session from the app. To revoke the app’s access on Spotify, also remove it from <a href="https://www.spotify.com/account/apps/">your Spotify account’s Apps page</a>. Disconnecting doesn’t delete playlists you already created.</p>
   </section>
 </main>
 </body>
